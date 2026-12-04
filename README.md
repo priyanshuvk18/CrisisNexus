@@ -1,9 +1,9 @@
-# AegisOps Bharat — National Disaster Response, Citizen Reporting & GIS Triage Platform
+# CrisisNexus — National Disaster Response, Citizen Reporting & GIS Triage Platform
 
 > **Mission-critical emergency reporting, disaster coordination, AI media verification, and situational GIS platform** engineered for India (`6.0°N–37.5°N`, `68.0°E–97.5°E`) across **NDMA, SDMA, DDMA, Municipal EOCs, Emergency Responders, and Citizens** — powered by live earth-observation telemetry, Indian open APIs, multilingual Indic NLP triage, and a clean Indian tricolor civic-command UI.
 
-[![Java](https://img.shields.io/badge/Java-21%20LTS-orange.svg)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.4-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Java](https://img.shields.io/badge/Java-25%20LTS-orange.svg)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-18.3-61dafb.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-purple.svg)](https://vitejs.dev/)
@@ -32,7 +32,7 @@
 
 ## 🏛️ Executive Overview & Architecture
 
-AegisOps Bharat compresses emergency response time from distress report to responder dispatch while keeping verified live telemetry separate from synthetic civil-defense drills.
+CrisisNexus compresses emergency response time from distress report to responder dispatch while keeping verified live telemetry separate from synthetic civil-defense drills.
 
 ```mermaid
 flowchart TD
@@ -56,7 +56,7 @@ flowchart TD
         AUDIO["Web Audio Multi-Tone Alert Synthesizer"]
     end
 
-    subgraph BACKEND["Spring Boot 3.3.4 API & Services (Port 4000)"]
+    subgraph BACKEND["Spring Boot 3.5.16 API & Services (Port 4000)"]
         REST["Spring MVC REST Gateway (/api/**)"]
         WS["STOMP over SockJS Broker (/ws-emergency)"]
         NLP["Indic NLP Triage (12 Indian Languages)"]
@@ -114,7 +114,7 @@ The platform enforces clean separation across unauthenticated citizens, signed-i
 
 ## 🛠️ Core System Capabilities
 
-- **Indian Civic-Command UI & Mobile-First Optimization**: High-legibility daylight UI styled with Indian tricolor accents (`#FF9933` Saffron, `#000080` Ashoka Navy, `#138808` India Green), custom AegisOps Bharat emblem ([`aegisops-logo.jpg`](frontend/public/aegisops-logo.jpg)), dark-mode toggle, and responsive mobile drawers/cards tested down to `390×844`.
+- **Indian Civic-Command UI & Mobile-First Optimization**: High-legibility daylight UI styled with Indian tricolor accents (`#FF9933` Saffron, `#000080` Ashoka Navy, `#138808` India Green), custom CrisisNexus emblem ([`aegisops-logo.jpg`](frontend/public/aegisops-logo.jpg)), dark-mode toggle, and responsive mobile drawers/cards tested down to `390×844`.
 - **Multi-Media Citizen Reporting & 4-Stage Tracking**: Citizens attach multiple scene photos, external video evidence links, GPS coordinates, and optional voice transcripts; every ticket receives a `REQ-IND-...` tracking ID with live `Pending` → `Ongoing` → `Completed` / `Cancelled` progress indicators.
 - **Multilingual Indic NLP Triage ([`MultilingualTriageService.java`](backend/src/main/java/com/aegisops/platform/service/MultilingualTriageService.java))**: Normalizes native Indic digits across 12 scripts/languages and extracts casualty counts, trapped victims, and life-threatening keywords.
 - **Composite Priority & SLA Engine ([`HeuristicPriorityScoringEngine.java`](backend/src/main/java/com/aegisops/platform/service/HeuristicPriorityScoringEngine.java))**: Scores severity (`0–100`) and sets dispatch SLA targets (`CRITICAL` 10m, `HIGH` 20m, `MEDIUM` 45m, `LOW` 90m).
@@ -125,7 +125,7 @@ The platform enforces clean separation across unauthenticated citizens, signed-i
 
 ## 🧰 Technology Stack
 
-- **Backend**: Java 21 LTS • Spring Boot 3.3.4 • Spring Security + JJWT 0.12.6 + BCrypt(12) • Spring Data JPA / Hibernate 6 • Flyway (`V1`–`V4`) • Spring WebSocket (STOMP/SockJS) • H2 (local) / MySQL 8+ (production)
+- **Backend**: Java 25 LTS • Spring Boot 3.5.16 • Spring Security + JJWT 0.12.6 + BCrypt(12) • Spring Data JPA / Hibernate 6 • Flyway (`V1`–`V4`) • Spring WebSocket (STOMP/SockJS) • H2 (local) / MySQL 8+ (production)
 - **Frontend**: React 18.3 • TypeScript 5.7 • Vite 6.0 • Leaflet 1.9 GIS • `@stomp/stompjs` + `sockjs-client` • `lucide-react` • Web Audio API • IndexedDB / Service Worker PWA
 - **Deployment & Ops**: Vercel (`frontend/vercel.json`) • Render (`render.yaml`) • Docker & Docker Compose (`docker-compose.yml`, `nginx:1.27-alpine`) • Kubernetes (`k8s/`)
 
@@ -237,7 +237,7 @@ Comprehensive documentation is maintained in [`project documents/`](project%20do
 
 ```text
 AegisOps-Bharat/
-├── backend/                               # Spring Boot 3.3.4 (Java 21) API Server
+├── backend/                               # Spring Boot 3.5.16 (Java 25) API Server
 │   ├── src/main/java/com/aegisops/platform/
 │   │   ├── adapter/                       # NDMA SACHET, Open-Meteo, USGS, NASA, GDACS, GloFAS, OSRM, OSM
 │   │   ├── config/                        # DataInitializer, RegionConfig, WebSocketConfig

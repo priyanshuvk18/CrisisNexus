@@ -13,8 +13,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').then(
-      (reg) => console.log('[AegisOps PWA] ServiceWorker registered:', reg.scope),
-      (err) => console.warn('[AegisOps PWA] ServiceWorker registration failed:', err)
+      (reg) => console.log('[CrisisNexus PWA] ServiceWorker registered:', reg.scope),
+      (err) => console.warn('[CrisisNexus PWA] ServiceWorker registration failed:', err)
     );
   });
 }

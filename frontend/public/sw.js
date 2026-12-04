@@ -1,4 +1,4 @@
-// AegisOps Service Worker for Offline Disaster PWA Support
+// CrisisNexus Service Worker for Offline Disaster PWA Support
 const CACHE_NAME = 'aegisops-v2-cache';
 const STATIC_ASSETS = [
   '/',

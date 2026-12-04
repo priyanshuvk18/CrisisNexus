@@ -125,12 +125,12 @@ export const MinimalGuestDashboard: React.FC<MinimalGuestDashboardProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
           <img
             src="/aegisops-logo.jpg"
-            alt="AegisOps Bharat"
+            alt="CrisisNexus emblem"
             style={{ width: 32, height: 32, borderRadius: 6, objectFit: 'cover', border: '1px solid var(--border-default)', flexShrink: 0 }}
           />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <span>AegisOps Bharat</span>
+              <span>CrisisNexus</span>
               <span className="badge badge-saffron" style={{ fontSize: 9.5 }}>PUBLIC QUICK ACCESS</span>
             </div>
             <div className="mobile-hide" style={{ fontSize: 11, color: 'var(--text-muted)' }}>

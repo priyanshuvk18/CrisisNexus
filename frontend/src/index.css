@@ -195,6 +195,23 @@ body {
   display: none;
 }
 
+.smooth-loader {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.smooth-loader-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--border-medium);
+  border-top-color: var(--tiranga-saffron);
+  border-right-color: var(--tiranga-green-light);
+  border-radius: 50%;
+}
+
 /* =============================================================================
    Sidebar & Layout
    ============================================================================= */

@@ -1,19 +1,19 @@
 # Software Requirements Specification (SRS)
-## AegisOps Bharat — National Disaster Response & Coordination Platform
+## CrisisNexus — National Disaster Response & Coordination Platform
 
 **Version:** 2.0  
 **System Release:** `com.aegisops:emergency-response-platform:2.0.0`  
-**Architecture:** Spring Boot 3.3.4 REST + STOMP/WebSocket Backend & React 18 TypeScript Responsive SPA  
+**Architecture:** Spring Boot 3.5.16 REST + STOMP/WebSocket Backend & React 18 TypeScript Responsive SPA  
 
 ---
 
 ## 1. Introduction
 
 ### 1.1 Purpose
-This Software Requirements Specification defines the functional, data, interface, and operational requirements for **AegisOps Bharat**, a command, citizen-intake, hospital triage, and multi-agency coordination platform calibrated for India (`6.0°N–37.5°N`, `68.0°E–97.5°E`).
+This Software Requirements Specification defines the functional, data, interface, and operational requirements for **CrisisNexus**, a command, citizen-intake, hospital triage, and multi-agency coordination platform calibrated for India (`6.0°N–37.5°N`, `68.0°E–97.5°E`).
 
 ### 1.2 Scope & Legitimate Data Policy
-AegisOps Bharat enforces strict data provenance across the UI and backend:
+CrisisNexus enforces strict data provenance across the UI and backend:
 - **Zero Synthetic Seeding:** Startup initialization (`DataInitializer` / `V2__seed_authoritative_india_data.sql`) loads only static administrative command metadata (zones, operator/responder accounts, and official response teams). It does **not** inject fake emergencies, fake hazard alerts, or synthetic mutual-aid requests. All initial zone risk scores start at `0.00` (`LOW`) and update dynamically from real citizen reports, official broadcasts, external disaster feeds, or explicit operator drill simulations.
 - **Original API Telemetry & Honest Offline Degradation:**
   - Weather (`OpenMeteoWeatherAdapter`) and river discharge (`GlofasRiverAdapter`) return live API telemetry or HTTP `503 Service Unavailable` when upstream feeds cannot be reached (no fabricated baselines).
@@ -26,7 +26,7 @@ AegisOps Bharat enforces strict data provenance across the UI and backend:
 ## 2. System Architecture & Technology Stack
 
 ### 2.1 Backend (`backend/`)
-- **Runtime:** Java 21, Spring Boot 3.3.4 (`spring-boot-starter-web`, `data-jpa`, `security`, `websocket`, `validation`, `actuator`)
+- **Runtime:** Java 25, Spring Boot 3.5.16 (`spring-boot-starter-web`, `data-jpa`, `security`, `websocket`, `validation`, `actuator`)
 - **Database & Migrations:**
   - Local Profile (`local`): Embedded H2 file DB (`./data/emergency_db` in `MODE=MySQL`)
   - Relational Schema / Production: MySQL 8+ with Flyway (`V1__initial_schema.sql`, `V2__seed_authoritative_india_data.sql`)
@@ -39,7 +39,7 @@ AegisOps Bharat enforces strict data provenance across the UI and backend:
 - **Design System & Responsiveness:**
   - Minimal flat operational layout with light/dark theme tokens (`index.css`), collapsible navigation sidebar (`Sidebar.tsx`), responsive multi-column grids that stack cleanly across desktop (`1440px`), tablet (`820px`), and mobile (`375px`) viewports without horizontal overflow.
   - **Authentication & Progressive Disclosure Flow**:
-    - **Separate Login Page (`LoginPage.tsx`)**: Unauthenticated sessions open directly on the dedicated Login portal featuring the Indian tricolor **AegisOps Bharat** emblem, `Citizen Sign In | Admin Login` selector, citizen registration, and a **`Skip Login — Emergency Report & Vital India Info`** button.
+    - **Separate Login Page (`LoginPage.tsx`)**: Unauthenticated sessions open directly on the dedicated Login portal featuring the Indian tricolor **CrisisNexus** emblem, `Citizen Sign In | Admin Login` selector, citizen registration, and a **`Skip Login — Emergency Report & Vital India Info`** button.
     - **Minimal Guest Mode (`MinimalGuestDashboard.tsx`)**: Skipping login opens a streamlined emergency page limited to urgent incident reporting, report status tracking, national helplines (`112`, `108`, `101`, `1078`, `1070`, `1098`), live India NDMA SACHET advisories, city Weather & Air Quality (AQI), and India Post PIN lookup.
     - **Logged-In Citizen Portal**: Unlocks full War Room situational view (read-only incident details without `Dispatch` actions), Hospitals, National HQ, Live Feeds, Sync Feeds, and System Health, automatically attaching logged-in reporter profile metadata (`reporterUserId`, `reporterUsername`, `reporterEmail`, `reporterContact`) to submitted incidents.
     - **Logged-In Admin Command Center (`admin` — `ADMIN` role only)**: Exclusively unlocks [AdminDashboard.tsx](file:///home/fardeen007/Desktop/AegisOps-Bharat-main/frontend/src/components/AdminDashboard.tsx), incident Genuine/Fake verification, Submitter Identity inspection, deterministic AI Photo Forensics Lab (`MediaForensicsService`), Dispatch/Override, Fleet Control, Users & RBAC Governance, Simulation, CAP Broadcast, and Audit Trail.

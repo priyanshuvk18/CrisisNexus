@@ -1,5 +1,5 @@
 /**
- * Multi-tier & Hazard-specific Web Audio API sound alert engine for AegisOps Disaster Response Platform.
+ * Multi-tier & Hazard-specific Web Audio API sound alert engine for CrisisNexus.
  * Supports selectable critical siren profiles, EAS attention dual-tone, seismic staccato,
  * cyclone Doppler sweep, flood warning ping, tactical dispatch chirp, and all-clear triad.
  */

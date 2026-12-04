@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# AegisOps Platform: Automated SSL/TLS Certificate & PKCS12 Keystore Generator
+# CrisisNexus: Automated SSL/TLS Certificate & PKCS12 Keystore Generator
 # Generates cryptographic credentials for local HTTPS, WSS, Web Audio,
 # Geolocation API, and Service Worker PWA secure contexts.
 # =============================================================================
@@ -15,10 +15,10 @@ FRONTEND_CERTS_DIR="$ROOT_DIR/frontend/certs"
 
 KEY_PASSWORD="aegisops-secure-cert-2026"
 VALIDITY_DAYS=3650
-SUBJECT="/C=IN/ST=Delhi/L=NewDelhi/O=National Disaster Management Authority/OU=AegisOps Intelligence Platform/CN=localhost"
+SUBJECT="/C=IN/ST=Delhi/L=NewDelhi/O=National Disaster Management Authority/OU=CrisisNexus/CN=localhost"
 
 echo "================================================================================"
-echo "🛡️  AegisOps SSL/TLS Certificate & Keystore Generation Tool"
+echo "🛡️  CrisisNexus SSL/TLS Certificate & Keystore Generation Tool"
 echo "================================================================================"
 
 mkdir -p "$CERTS_DIR"
@@ -35,7 +35,7 @@ openssl req -x509 -nodes -days "$VALIDITY_DAYS" -newkey rsa:2048 \
 chmod 600 "$CERTS_DIR/localhost.key"
 chmod 644 "$CERTS_DIR/localhost.crt"
 
-echo "2. Exporting PKCS#12 Keystore (for Spring Boot / Java 21)..."
+echo "2. Exporting PKCS#12 Keystore (for Spring Boot / Java 25)..."
 openssl pkcs12 -export \
   -in "$CERTS_DIR/localhost.crt" \
   -inkey "$CERTS_DIR/localhost.key" \

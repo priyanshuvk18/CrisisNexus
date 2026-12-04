@@ -191,11 +191,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <div
                   style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
                   onClick={() => handleNav('dashboard')}
-                  title="AegisOps Bharat"
+                  title="CrisisNexus"
                 >
                   <img
                     src="/aegisops-logo.jpg"
-                    alt="AegisOps Bharat"
+                    alt="CrisisNexus emblem"
                     style={{
                       width: 28,
                       height: 28,
@@ -207,10 +207,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   />
                   <div style={{ lineHeight: 1.15 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-                      AegisOps
+                      CrisisNexus
                     </div>
                     <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--tiranga-saffron-dark)' }}>
-                      Bharat Command
+                      Emergency Command
                     </div>
                   </div>
                 </div>
@@ -240,9 +240,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     justifyContent: 'center',
                     cursor: 'pointer'
                   }}
-                  title="AegisOps Bharat"
+                  title="CrisisNexus"
                 >
-                  <img src="/aegisops-logo.jpg" alt="AegisOps" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src="/aegisops-logo.jpg" alt="CrisisNexus emblem" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </button>
                 <button
                   onClick={onToggleCollapse}
@@ -608,11 +608,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           >
             <img
               src="/aegisops-logo.jpg"
-              alt="AegisOps Bharat"
+              alt="CrisisNexus emblem"
               style={{ width: 24, height: 24, borderRadius: 5, objectFit: 'cover', border: '1px solid var(--border-default)', flexShrink: 0 }}
             />
             <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
-              AegisOps
+              CrisisNexus
             </span>
           </div>
 
@@ -678,10 +678,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <img
                   src="/aegisops-logo.jpg"
-                  alt="AegisOps"
+                  alt="CrisisNexus emblem"
                   style={{ width: 24, height: 24, borderRadius: 5, objectFit: 'cover', border: '1px solid var(--border-default)' }}
                 />
-                <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-primary)' }}>AegisOps Bharat</span>
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-primary)' }}>CrisisNexus</span>
               </div>
               <button onClick={() => setMobileOpen(false)} className="btn-icon" aria-label="Close menu">
                 <X size={18} />

@@ -6,17 +6,17 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.4</version>
+        <version>3.5.16</version>
         <relativePath/>
     </parent>
     <groupId>com.aegisops</groupId>
     <artifactId>emergency-response-platform</artifactId>
     <version>2.0.0</version>
-    <name>emergency-response-platform</name>
-    <description>India Disaster Response Intelligence Platform (AegisOps)</description>
+    <name>CrisisNexus</name>
+    <description>India Disaster Response Intelligence Platform</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <jjwt.version>0.12.6</jjwt.version>
     </properties>
 

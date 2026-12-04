@@ -1,5 +1,5 @@
 # ==============================================================================
-# Multi-Stage Production Dockerfile for AegisOps Frontend (React + Vite + Nginx)
+# Multi-Stage Production Dockerfile for CrisisNexus Frontend (React + Vite + Nginx)
 # ==============================================================================
 
 # --- Stage 1: Build Stage ---

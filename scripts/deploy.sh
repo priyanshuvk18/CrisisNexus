@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# AegisOps Bharat - Automated Production Deployment Orchestrator
+# CrisisNexus - Automated Production Deployment Orchestrator
 # ==============================================================================
 
 set -euo pipefail
 
 echo "======================================================================"
-echo "🛡️  AegisOps Bharat - Automated Deployment Suite"
+echo "🛡️  CrisisNexus - Automated Deployment Suite"
 echo "======================================================================"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -35,7 +35,7 @@ echo "🔨 Building multi-stage container images (Spring Boot & Nginx Frontend).
 docker compose build --parallel
 
 # 4. Launch containers in background
-echo "🚀 Booting AegisOps stack (MySQL 8.4, Redis 7, Spring Boot 3.3.4, Nginx Frontend)..."
+echo "🚀 Booting CrisisNexus stack (MySQL 8.4, Redis 7, Spring Boot 3.5.16 / Java 25, Nginx Frontend)..."
 docker compose up -d
 
 # 5. Wait and verify health
@@ -53,7 +53,7 @@ docker compose ps
 
 echo ""
 echo "======================================================================"
-echo "✅ AegisOps Bharat is live and operational!"
+echo "✅ CrisisNexus is live and operational!"
 echo "   🌐 Web Application (HUD):    http://localhost"
 echo "   ⚡ Spring Boot REST/WS API:  http://localhost:4000/api"
 echo "   🩺 Actuator Health Monitor:  http://localhost:4000/actuator/health"

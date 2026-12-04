@@ -1,6 +1,6 @@
-# AegisOps Bharat - Enterprise Production Deployment Manual
+# CrisisNexus - Enterprise Production Deployment Manual
 
-This guide documents the procedures for deploying the **AegisOps Bharat** Multi-Hazard Disaster Response Coordination Platform into production environments.
+This guide documents the procedures for deploying the **CrisisNexus** Multi-Hazard Disaster Response Coordination Platform into production environments.
 
 ---
 
@@ -11,7 +11,7 @@ This guide documents the procedures for deploying the **AegisOps Bharat** Multi-
                                         │
                                         ▼ HTTPS (Port 443 / 80)
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ AegisOps Ingress & Reverse Proxy (Nginx 1.27 Alpine)                        │
+│ CrisisNexus Ingress & Reverse Proxy (Nginx 1.27 Alpine)                     │
 │ ├─ Static SPA Assets: React 18, Vite 5, Leaflet GIS, PWA Service Worker     │
 │ ├─ /api/*          ──▶ Reverse proxy to Spring Boot Port 4000               │
 │ ├─ /ws-emergency/* ──▶ Reverse proxy with WebSocket Upgrade (STOMP Broker)  │
@@ -20,7 +20,7 @@ This guide documents the procedures for deploying the **AegisOps Bharat** Multi-
                                        │ Internal Network
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ AegisOps Enterprise Backend (Spring Boot 3.3.4 / Eclipse Temurin Java 21)   │
+│ CrisisNexus Backend (Spring Boot 3.5.16 / Eclipse Temurin Java 25)          │
 │ ├─ Multilingual Indic NLP Triage (Hindi, Marathi, Bengali, Tamil, Telugu)   │
 │ ├─ Multi-Hazard Prediction Engine (8 Disasters + 6 Presets + Prescriptions) │
 │ ├─ Dynamic Haversine Unit Dispatch & Spatial Assignment Engine              │
@@ -39,7 +39,7 @@ This guide documents the procedures for deploying the **AegisOps Bharat** Multi-
 
 ## 1. Quick Production Deployment with Docker Compose (Recommended)
 
-The simplest and most resilient way to run AegisOps Bharat on any cloud VM or dedicated server (Ubuntu 22.04 / 24.04 LTS, Debian, RHEL, Amazon Linux 2023):
+The simplest and most resilient way to run CrisisNexus on any cloud VM or dedicated server (Ubuntu 22.04 / 24.04 LTS, Debian, RHEL, Amazon Linux 2023):
 
 ### Step 1: Clone Repository
 ```bash
@@ -146,7 +146,7 @@ If hosting without Docker on Linux servers:
 ### Backend Service (`/etc/systemd/system/aegisops-backend.service`)
 ```ini
 [Unit]
-Description=AegisOps Spring Boot Enterprise Backend
+Description=CrisisNexus Spring Boot Enterprise Backend
 After=network.target mysql.service redis.service
 
 [Service]

@@ -139,7 +139,7 @@ class OfflineStorageService {
         return { synced: 0, failed: 0 };
       }
 
-      console.log(`[OfflineStorage] Flushing ${items.length} outbox items to AegisOps server...`);
+      console.log(`[OfflineStorage] Flushing ${items.length} outbox items to CrisisNexus server...`);
 
       for (const item of items) {
         try {

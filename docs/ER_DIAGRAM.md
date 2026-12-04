@@ -1,4 +1,4 @@
-# AegisOps Bharat — Database Entity-Relationship (ER) Diagram
+# CrisisNexus — Database Entity-Relationship (ER) Diagram
 
 **Schema Source of Truth:**
 - Flyway DDL Migrations: [`V1__initial_schema.sql`](file:///home/fardeen007/Desktop/AegisOps-Bharat-main/backend/src/main/resources/db/migration/V1__initial_schema.sql), [`V3__add_media_and_verification.sql`](file:///home/fardeen007/Desktop/AegisOps-Bharat-main/backend/src/main/resources/db/migration/V3__add_media_and_verification.sql), [`V4__add_reporter_identity.sql`](file:///home/fardeen007/Desktop/AegisOps-Bharat-main/backend/src/main/resources/db/migration/V4__add_reporter_identity.sql)

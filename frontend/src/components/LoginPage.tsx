@@ -8,7 +8,6 @@ import {
   Phone,
   AlertTriangle,
   ArrowRight,
-  Loader2,
   ShieldCheck,
   Sun,
   Moon,
@@ -18,6 +17,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { loginUser, registerCitizen } from '../services/api';
+import { SmoothLoader } from './SmoothLoader';
 
 interface LoginPageProps {
   onLoginSuccess: (user: any, token: string) => void;
@@ -115,12 +115,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <img
             src="/aegisops-logo.jpg"
-            alt="AegisOps Bharat"
+            alt="CrisisNexus emblem"
             style={{ width: 34, height: 34, borderRadius: 7, objectFit: 'cover', border: '1px solid var(--border-default)' }}
           />
           <div>
             <div style={{ fontSize: 14.5, fontWeight: 700, letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span>AegisOps Bharat</span>
+              <span>CrisisNexus</span>
               <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 4, background: 'var(--tiranga-saffron-bg)', color: 'var(--tiranga-saffron-dark)', border: '1px solid var(--tiranga-saffron-border)', fontWeight: 600 }}>
                 INDIA
               </span>
@@ -140,7 +140,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       <main className="login-main-area">
         <div className="login-split-container">
           {/* Desktop Only: Minimal Big Branding & Curved Civic Crest */}
-          <section className="login-project-panel" aria-label="AegisOps Bharat overview">
+          <section className="login-project-panel" aria-label="CrisisNexus overview">
             {/* Subtle decorative Indian tricolor curve */}
             <svg
               aria-hidden="true"
@@ -203,7 +203,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </svg>
                   <img
                     src="/aegisops-logo.jpg"
-                    alt="AegisOps Bharat Emblem"
+                    alt="CrisisNexus emblem"
                     style={{
                       width: 82,
                       height: 82,
@@ -228,7 +228,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                       color: 'var(--text-primary)'
                     }}
                   >
-                    AegisOps{' '}
+                    Crisis
                     <span
                       style={{
                         background: 'linear-gradient(90deg, #ff9933 0%, var(--text-primary) 52%, #22c55e 100%)',
@@ -236,7 +236,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         WebkitTextFillColor: 'transparent'
                       }}
                     >
-                      Bharat
+                      Nexus
                     </span>
                   </h1>
                   <div
@@ -326,7 +326,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             >
               <img
                 src="/aegisops-logo.jpg"
-                alt="AegisOps Emblem"
+                alt="CrisisNexus emblem"
                 style={{
                   width: 52,
                   height: 52,
@@ -465,7 +465,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   >
                     {isSigningIn ? (
                       <>
-                        <Loader2 size={14} className="spin-anim" />
+                        <SmoothLoader />
                         <span>Signing In...</span>
                       </>
                     ) : (
@@ -565,7 +565,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     className="btn btn-primary"
                     style={{ padding: '10px 16px', marginTop: 4, background: 'var(--tiranga-green)', borderColor: 'var(--tiranga-green)' }}
                   >
-                    <UserPlus size={14} />
+                    {isRegistering ? <SmoothLoader /> : <UserPlus size={14} />}
                     <span>{isRegistering ? 'Creating Account...' : 'Create Citizen Account'}</span>
                   </button>
                 </form>

@@ -1,7 +1,7 @@
 {
-  "name": "ai-powered-emergency-response-platform",
+  "name": "crisisnexus-emergency-response-platform",
   "version": "2.0.0",
-  "description": "Production-grade AI-Powered Emergency Response & Disaster Coordination Platform (Spring Boot & React Edition)",
+  "description": "CrisisNexus: AI-powered emergency response and disaster coordination platform (Spring Boot and React)",
   "scripts": {
     "start": "bash -c 'npm run dev:backend & npm run dev:frontend'",
     "dev": "bash -c 'npm run dev:backend & npm run dev:frontend'",

@@ -374,7 +374,7 @@ export async function transcribeVoiceAudio(payload: {
     body: JSON.stringify(payload)
   });
   if (!res.ok) {
-    throw new Error('Failed to transcribe and triage voice audio via AegisOps NLP service');
+    throw new Error('Failed to transcribe and triage voice audio via CrisisNexus NLP service');
   }
   return await res.json();
 }

@@ -43,7 +43,7 @@ services:
       retries: 3
 
   # ----------------------------------------------------------------------------
-  # Backend Service: Spring Boot 3.3.4 (Java 21 Enterprise Platform)
+  # Backend Service: Spring Boot 3.5.16 (Java 25 Enterprise Platform)
   # ----------------------------------------------------------------------------
   backend:
     build:
